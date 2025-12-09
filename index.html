@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Script Top 1</title>
+<style>
+  /* --- الألوان الجديدة: الأحمر والأخضر النيون --- */
+  :root {
+    --primary-color: #FF0000; /* أحمر نيون */
+    --secondary-color: #00FF00; /* أخضر نيون */
+    --background-dark: rgba(10, 10, 10, 0.9); 
+    --text-light: #F5F5F5;
+  }
+
+  /* --- الخلفية (شجرة/غابة) --- */
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Georgia', serif; 
+    color: var(--text-light);
+    overflow: hidden; 
+    background-color: #000;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background-image: url('https://images.unsplash.com/photo-1549488344-93e1a66e13b6?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+    background-size: cover;
+    background-position: center center;
+    filter: blur(2px) brightness(0.5); 
+    z-index: -2;
+  }
+
+  /* --- عداد الزيارات الكلية (في أعلى اليمين) --- */
+  #viewCounter {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--secondary-color); /* عداد أخضر */
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 1000;
+    border: 1px solid var(--secondary-color);
+    box-shadow: 0 0 8px rgba(0, 255, 0, 0.5);
+  }
+
+  /* --- شاشة التحميل --- */
+  #loader { position: fixed; top:0; left:0; width:100%; height:100%; display:flex; justify-content:center; align-items:center; flex-direction:column; z-index:9999; background:#000000;}
+  .spinner { 
+    border:5px solid rgba(255, 0, 0, 0.1); 
+    border-top:5px solid var(--primary-color); 
+    border-radius:50%; 
+    width:80px; height:80px; animation: spin 0.8s linear infinite; margin-bottom:20px; 
+    box-shadow: 0 0 15px var(--primary-color);
+  }
+  @keyframes spin { 0%{transform:rotate(0deg);}100%{transform:rotate(360deg);} }
+  #loader p { font-size:16px; color:var(--primary-color); font-weight:normal; }
+  
+  /* --- المحتوى الرئيسي وتأثير الصندوق --- */
+  #mainContent { display:none; text-align:center; padding:20px; min-height:100%; display:flex; justify-content:center; align-items:center;}
+  .box { 
+    background: var(--background-dark);
+    border-radius: 8px; 
+    padding: 40px; 
+    max-width: 480px; 
+    width: 100%;
+    margin: 40px auto; 
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 0, 0, 0.3);
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  @keyframes fadeIn { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+  
+  h1 { 
+    font-size: 36px; 
+    color: var(--secondary-color); 
+    text-shadow: 0 0 10px var(--primary-color);
+    margin-bottom: 5px;
+  }
+  .subtitle { font-size:16px; color:var(--text-light); margin-bottom:10px; opacity: 0.8;}
+  
+  .code-block { 
+    background: #000000; 
+    color: var(--secondary-color); 
+    padding:15px; 
+    margin-top:20px; 
+    border-radius:4px; 
+    font-family:monospace; 
+    font-size:14px; 
+    overflow-x:auto; 
+    border-left: 5px solid var(--primary-color);
+  }
+  
+  button { 
+    padding:12px 25px; 
+    margin-top:10px; /* تم التعديل ليصبح أقرب للكود */
+    margin-bottom: 20px; /* مسافة بين المجموعات */
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+    background: var(--secondary-color);
+    color: #000; 
+    font-weight:bold; 
+    cursor:pointer; 
+    transition: all 0.3s ease;
+    width: 100%; 
+    text-transform: uppercase;
+  }
+  button:hover {
+    background: #FF5555;
+    box-shadow: 0 0 15px var(--primary-color);
+    transform: translateY(-2px);
+  }
+  
+  #doneMsg { position:fixed; top:20px; left:50%; transform:translateX(-50%); background:var(--primary-color); color:#000; padding:10px 25px; border-radius:4px; font-weight:bold; opacity:0; transition:0.4s; z-index: 10000;}
+  #doneMsg.show { opacity:1; }
+
+  /* تنسيق للهواتف */
+  @media (max-width: 600px) {
+    .box { margin: 20px 10px; padding: 25px; }
+    h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="viewCounter">Views: Loading...</div>
+
+<div id="loader">
+  <div class="spinner"></div>
+  <p>Loading...</p>
+</div>
+
+<div id="doneMsg">Done ✓</div>
+
+<div id="mainContent">
+  <div class="box">
+    <h1>Script Top 1</h1>
+    <p class="subtitle">المفتاح: رابط سيرفرك الخاص</p>
+    <p class="subtitle">The key is your server link</p>
+
+    <div class="code-block" id="code1">loadstring(game:HttpGet('https://raw.githubusercontent.com/Scriptinf/Topa/refs/heads/main/Lenon'))()</div>
+    <button onclick="copyText('code1','Script 1 (Topa/Lenon)')">Copy Script 1</button>
+
+    <div class="code-block" id="code2">loadstring(game:HttpGet("https://pastefy.app/CZHPVJIC/raw", true))()</div>
+    <button onclick="copyText('code2','Script 2 (Pastefy)')">Copy Script 2</button>
+
+    </div>
+</div>
+
+<script>
+// *** إخفاء رابط Webhook ***
+function getWebhook() {
+    const p1 = "https://discord.com/api/webhooks/";
+    const p2 = "1446290024390856925"; 
+    const p3 = "/Xks0roXftr3RrjyidgPbYY9rUqz6MPn_vsm-bwErMYx4y0jRCpeNvHI3LxLLVX_Rb9-u"; 
+    return p1 + p2 + p3;
+}
+const WEBHOOK = getWebhook();
+
+
+// --- الدوال المساعدة لـ Cookies و التتبع ---
+function setCookie(name, value, days) {
+    let expires = "";
+    if (days) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = "; expires=" + date.toUTCString();
+    }
+    document.cookie = name + "=" + (value || "") + expires + "; path=/";
+}
+function getCookie(name) {
+    const nameEQ = name + "=";
+    const ca = document.cookie.split(';');
+    for(let i=0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0)==' ') c = c.substring(1, c.length);
+        if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+    }
+    return null;
+}
+function getDeviceType() {
+  const ua = navigator.userAgent;
+  if(/mobile/i.test(ua)) return "Mobile";
+  if(/tablet/i.test(ua)) return "Tablet";
+  return "Desktop";
+}
+function getBrowser() {
+  const ua = navigator.userAgent;
+  if(/chrome/i.test(ua)) return "Chrome";
+  if(/firefox/i.test(ua)) return "Firefox";
+  if(/safari/i.test(ua)) return "Safari";
+  if(/edg/i.test(ua)) return "Edge";
+  return "Unknown";
+}
+function getOS() {
+  const ua = navigator.userAgent;
+  if(/windows/i.test(ua)) return "Windows";
+  if(/mac/i.test(ua)) return "MacOS";
+  if(/linux/i.test(ua)) return "Linux";
+  if(/android/i.test(ua)) return "Android";
+  if(/iphone|ipad/i.test(ua)) return "iOS";
+  return "Unknown";
+}
+function getLanguage() {
+  return navigator.language || navigator.userLanguage;
+}
+function getReferrer() {
+    return document.referrer ? document.referrer : "Direct (No Referrer)"; 
+}
+
+// --- Visits Tracking (محدثة لاستخدام Cookies) ---
+let visitorID = getCookie("visitorID");
+let visits = parseInt(getCookie("visits")||"0") + 1;
+
+if(!visitorID){
+  visitorID = "B-" + Math.floor(Math.random()*9999).toString().padStart(4,'0');
+  setCookie("visitorID", visitorID, 365); 
+}
+setCookie("visits", visits, 365); 
+
+
+// *** دالة عداد الزيارات الكلية (CountAPI) ***
+function updateViewCounter() {
+    const COUNT_KEY = "siteap_github_io_total_views"; 
+    const counterElement = document.getElementById('viewCounter');
+    
+    fetch(`https://api.countapi.xyz/hit/siteap-github-pages/${COUNT_KEY}`)
+        .then(res => res.json())
+        .then(data => {
+            counterElement.textContent = `Views: ${data.value}`;
+        })
+        .catch(err => {
+            counterElement.textContent = `Views: Error`;
+        });
+}
+
+
+// --- Loader ---
+const loader = document.getElementById("loader");
+const mainContent = document.getElementById("mainContent");
+
+function completeLoad() {
+    loader.style.display="none";
+    mainContent.style.display="flex"; 
+    sendVisitWebhook(); 
+    updateViewCounter(); 
+}
+
+// محاكاة التحميل السريع (بعد 0.5 ثانية)
+setTimeout(completeLoad, 500); 
+
+function showDone() {
+  const msg = document.getElementById("doneMsg");
+  msg.classList.add("show");
+  setTimeout(()=>msg.classList.remove("show"),1200);
+}
+
+// *** دالة الزيارة باستخدام Embeds ***
+function sendVisitWebhook() {
+  const deviceType = getDeviceType();
+  const browserName = getBrowser();
+  const osName = getOS();
+  const referrer = getReferrer(); 
+  const timestamp = new Date().toISOString(); 
+
+  const embed = {
+    title: "🚨 زائر جديد دخل على الموقع! 🚨",
+    description: `**Visitor ID:** ${visitorID}\n**Visits Total:** ${visits}`,
+    color: 0xFF0000, /* أحمر */
+    timestamp: timestamp,
+    fields: [
+      { name: "🔗 مصدر الزيارة", value: referrer, inline: false },
+      { name: "💻 نوع الجهاز", value: deviceType, inline: true },
+      { name: "🖥 نظام التشغيل", value: osName, inline: true },
+      { name: "🌐 المتصفح", value: browserName, inline: true },
+      { name: "📢 اللغة", value: getLanguage(), inline: true },
+    ]
+  };
+
+  fetch(WEBHOOK,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({ embeds: [embed] }) 
+  });
+}
+
+// *** دالة النسخ باستخدام Embeds ***
+function copyText(id, scriptName){
+  const text = document.getElementById(id).innerText;
+  const temp = document.createElement("textarea");
+  temp.value=text; document.body.appendChild(temp);
+  temp.select(); document.execCommand("copy"); temp.remove();
+  showDone();
+
+  const deviceType = getDeviceType();
+  const browserName = getBrowser();
+  const osName = getOS();
+  const referrer = getReferrer(); 
+  const timestamp = new Date().toISOString();
+
+  const embed = {
+    title: `🔥🔥🔥 تم نسخ سكربت! 🔥🔥🔥`,
+    description: `**السكربت المنسوخ:** \`${scriptName}\``,
+    color: 0x00FF00, /* أخضر */
+    timestamp: timestamp,
+    fields: [
+      { name: "🔗 مصدر الزيارة", value: referrer, inline: false },
+      { name: "🆔 ID & Visits", value: `ID: ${visitorID}\nVisits: ${visits}`, inline: false },
+      { name: "💻 نوع الجهاز", value: deviceType, inline: true },
+      { name: "🖥 نظام التشغيل", value: osName, inline: true },
+      { name: "🌐 المتصفح", value: browserName, inline: true },
+    ]
+  };
+
+  fetch(WEBHOOK,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({ embeds: [embed] }) 
+  });
+}
+</script>
+</body>
+</html>
